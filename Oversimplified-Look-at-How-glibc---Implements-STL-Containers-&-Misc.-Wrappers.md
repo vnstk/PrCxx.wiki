@@ -223,7 +223,6 @@ struct onStack x;      //<---  std::???string          x;
 ; and corresponding iterator,
 ```
 struct iter {
-{
 	CharT *_current;
 };
 struct iter xit;      //<---  std::???string::iterator xit
