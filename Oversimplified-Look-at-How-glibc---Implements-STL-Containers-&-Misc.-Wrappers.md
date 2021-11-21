@@ -260,7 +260,7 @@ struct onStack {
 };
 struct onStack x;      //<---  std::bitset<M>           x;
 ```
-There are no `std::bitset` iterators, since iterators are ultimately pointers, and pointers can only point to a particular byte --- not to a particular _bit within a particular byte_!  If you want an iterable sequence of binary-valued elements, there's the `std::vector<bool>` specialization (see above).
+There are no `std::bitset` iterators, since iterators are ultimately pointers, and pointers can only point to a particular byte --- not to a particular bit within a particular byte!  If you want an iterable sequence of binary-valued elements, there's the `std::vector<bool>` specialization (see above).
 
 ***
 
