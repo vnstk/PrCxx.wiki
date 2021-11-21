@@ -174,11 +174,11 @@ struct node {
 struct onStack {
 	struct {
 		struct node *_nxt;
-	}            _before_begin;
-	size_t       _bucket_count;
-	size_t       _element_count;
-	struct node *_single_bucket; // NULL if _bucket_count != 1, natch.
-	struct node *_buckets[]; // Dynamically allocated array of pointers.
+	}             _before_begin;
+	size_t        _bucket_count;
+	size_t        _element_count;
+	struct node  *_single_bucket; // NULL if _bucket_count != 1, natch.
+	struct node **_buckets; // Dynamically allocated array of pointers.
 };
 struct onStack x;      //<---  std::unordered_map<K,V>          x;
 ```
