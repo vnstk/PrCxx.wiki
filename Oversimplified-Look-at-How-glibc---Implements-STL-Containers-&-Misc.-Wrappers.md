@@ -207,7 +207,8 @@ here you just have
 
 # Not-Quite-Containers
 
-## `std::basic_string<CharT>` a.k.a. `std::`_???_`string` (Where _???_ Is "" or "`w`" or "`u8`" or "`u16`" or "`u32`")
+## `std::basic_string<CharT>` a.k.a. `std::`_???_`string`
+Where _???_ Is "" or "`w`" or "`u8`" or "`u16`" or "`u32`".
 ```
 struct onStack {
 	CharT *_p; //If points to within _localBuf, you've got Small Object Optimization!
@@ -228,7 +229,8 @@ struct iter {
 struct iter xit;      //<---  std::???string::iterator xit
 ```
 
-## `std::basic_string_view<CharT>` a.k.a. `std::`_???_`string`
+## `std::basic_string_view<CharT>` a.k.a. `std::`_???_`string_view`
+Where _???_ Is "" or "`w`" or "`u8`" or "`u16`" or "`u32`".
 ```
 struct onStack {
 	string_onStack *_str;
