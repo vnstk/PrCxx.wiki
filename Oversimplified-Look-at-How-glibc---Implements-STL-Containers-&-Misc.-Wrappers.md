@@ -205,7 +205,7 @@ here you just have
 
 ***
 
-Sequences With Some Container-Like Behavior
+# Not-Quite-Containers
 
 ## `std::basic_string<CharT>` a.k.a. `std::`_???_`string` (Where _???_ Is "" or "`w`" or "`u8`" or "`u16`" or "`u32`")
 ```
