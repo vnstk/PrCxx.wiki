@@ -1,4 +1,7 @@
-The full C++ definitions are not easily readable; these C declaration equivalents of the underlying storage structs provide a _rough but immediately comprehensible_ approximation.  In most cases, padding fields are omitted for clarity; some fields which only occur in some cases, such as allocator or policy pointers, are also omitted.
+The full C++ definitions are not easily readable.  These C declaration equivalents of the underlying storage structs provide a _rough but immediately comprehensible_ approximation; in particular, they clearly demarcate stack versus heap storage.  Notes:
+* In most cases, padding fields are omitted for clarity.
+* Fields which only occur in some cases, such as allocator or policy pointers, are also omitted.
+* Where possible, original field names are retained.
 
 ***
 
