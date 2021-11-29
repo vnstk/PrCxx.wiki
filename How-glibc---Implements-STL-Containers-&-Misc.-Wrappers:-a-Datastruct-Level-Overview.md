@@ -211,37 +211,37 @@ here you just have
 # Not-Quite-Containers
 
 ## `std::basic_string<CharT>`
-A.k.a. `std::`_**Ch**_`string`; where _**Ch**_ is "" or "`w`" or "`u8`" or "`u16`" or "`u32`".
+A.k.a. `std::`_**Z**_`string`; where _**Z**_ is "" or "`w`" or "`u8`" or "`u16`" or "`u32`".
 ```
 struct onStack {
-	CharT *_p; //If points to within _localBuf, you've got Small Object Optimization!
-	size_t _stringLength;
+	CharT  *_p; //If points to within _localBuf, you've got Small Object Optimization!
+	size_t  _stringLength;
 	union {
-		CharT  _localBuf[N]; // N = (sizeof(onStack) - 2*WORD_SIZE) / sizeof(CharT)
-		size_t _allocatedCapacity;
+		CharT   _localBuf[N]; // N = (sizeof(onStack) - 2*WORD_SIZE) / sizeof(CharT)
+		size_t  _allocatedCapacity;
 	};
 };
-struct onStack x;      //<---  std::???string          x;
+struct onStack x;      //<---  std::Zstring          x;
 ```
 ; and corresponding iterator,
 ```
 struct iter {
 	CharT *_current;
 };
-struct iter xit;      //<---  std::???string::iterator xit
+struct iter xit;      //<---  std::Zstring::iterator xit
 ```
 
 ## `std::basic_string_view<CharT>`
-A.k.a. `std::`_**Ch**_`string_view`; where _**Ch**_ is "" or "`w`" or "`u8`" or "`u16`" or "`u32`".
+A.k.a. `std::`_**Z**_`string_view`; where _**Z**_ is "" or "`w`" or "`u8`" or "`u16`" or "`u32`".
 ```
 struct onStack {
 	string_onStack *_str;
 	size_t          _len; //A count of characters, not bytes.
-};
+};                  //<---  std::Zstring_view           x;
 ```
 ; and corresponding iterator,
 ```
-CharT *xit;         //<---  std::???string_view::iterator xit
+CharT *xit;         //<---  std::Zstring_view::iterator xit
 ```
 
 ## `std::array<T,N>`
@@ -285,9 +285,9 @@ struct onStack {
 ## `std::optional<T>`
 ```
 struct onStack {
-	bool         _engaged;
-	padding_t    _padding; // bool is uint8_t underneath, so of course there'll be padding here.
-	T            _payload;
+	bool        _engaged;
+	padding_t   _padding; // bool is uint8_t underneath, so of course there'll be padding here.
+	T           _payload;
 };
 ```
 
@@ -297,12 +297,12 @@ A linked list underneath, but no worries: template magic gives cheap traversal.
 struct wrapperOfSomeOneType { 
         struct {
 		unsigned char _storage[];
-        }                                      _first;
-	struct wrapperOfSomeOneType           *_rest;
+        }                             _first;
+	struct wrapperOfSomeOneType  *_rest;
 };
 struct onStack {
-	int                          _index; // If invalid, _index will be -1, i.e. all 1-bits.
-	struct wrapperOfSomeOneType *_u; // Points to the first node in the chain.
+	int                           _index; // If invalid, _index will be -1, i.e. all 1-bits.
+	struct wrapperOfSomeOneType  *_u; // Points to the first node in the chain.
 };
 ```
 
@@ -310,14 +310,14 @@ struct onStack {
 A reference is ultimately a pointer underneath.
 ```
 struct onStack {
-	uintptr_t *_data;
+	uintptr_t  *_data;
 };
 ```
 
 ## `std::unique_ptr<T>`
 ```
 struct onStack {
-	uintptr_t *_p;
+	uintptr_t  *_p;
 };
 ```
 
